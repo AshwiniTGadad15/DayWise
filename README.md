@@ -1,459 +1,110 @@
-# 🌿 DAYWISE
-### Make Every Day Meaningful.
+# Daywise
 
-<p align="center">
-  <img src="assets/daywise-banner.png" alt="Daywise — Make Every Day Meaningful" width="100%" />
-</p>
+Daywise is a responsive React frontend and a FastAPI backend. AI chat,
+document summaries, and translation use an optional OpenAI-compatible provider;
+they return an explicit `503 ai_not_configured` response until the backend owner
+configures it. Safety checks use local heuristic rules. Tasks use local SQLite
+by default, or MongoDB Atlas when `MONGODB_URI` is configured. This project does
+not include user accounts or cloud synchronization.
 
-<p align="center">
-  <strong>Your Personal AI-Powered Everyday Companion.</strong>
-  <br />
-  Organize your life. Understand more. Work smarter. Grow every day.
-</p>
-
-<p align="center">
-  <a href="#-overview">Overview</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-technology-stack">Technology</a> •
-  <a href="#-getting-started">Installation</a> •
-  <a href="#-roadmap">Roadmap</a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-C66B4E?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PRODUCT-AI%20POWERED-2F6B50?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PLATFORM-WEB-1E4435?style=for-the-badge" />
-</p>
-
----
-
-## ✨ A New Way to Manage Everyday Life
-
-What if one intelligent platform could help you organize your day, understand complicated information, learn new concepts, stay aware of online threats, and get help whenever you need it?
-
-Meet **Daywise**.
-
-Daywise is an AI-powered productivity and personal assistance platform designed to bring multiple useful digital experiences together in one unified environment.
-
-Instead of switching between multiple applications for everyday activities, Daywise aims to give users one intelligent space to plan, learn, understand, and accomplish more.
-
-**One platform. Multiple possibilities. A better everyday experience.**
-
----
-
-## 💡 Why Daywise?
-
-Modern digital life involves too many disconnected tools.
-
-- Productivity applications for managing tasks.
-- AI tools for answering questions.
-- Document tools for understanding information.
-- Learning platforms for studying.
-- Security tools for identifying online threats.
-- Translation applications for communicating.
-
-Daywise brings these experiences together through a unified, intelligent platform.
-
-Our philosophy:
-
-> Technology should simplify everyday life, not make it more complicated.
-
----
-
-## 🚀 Explore the Daywise Ecosystem
-
-Daywise is being designed around several intelligent experiences.
-
-### 🤖 01 — AI Personal Assistant
-
-Your intelligent companion for everyday questions and tasks.
-
-- Conversational AI assistance.
-- Context-aware responses.
-- Information summarization.
-- Everyday problem-solving.
-- Personalized suggestions.
-
-### 📅 02 — Smart Productivity
-
-Make every day more organized and meaningful.
-
-- Daily task management.
-- Priority-based planning.
-- Goal tracking.
-- Progress monitoring.
-- Smart productivity suggestions.
-
-### 📄 03 — Document Intelligence
-
-Turn complicated documents into understandable information.
-
-- Document uploads.
-- AI-powered summaries.
-- Information extraction.
-- Ask questions about documents.
-- Simplified explanations.
-
-### 🛡️ 04 — Digital Safety Intelligence
-
-Make more informed decisions online.
-
-- Suspicious message analysis.
-- Phishing URL detection assistance.
-- Scam awareness.
-- Online safety guidance.
-- Risk explanations.
-
-### 📚 05 — Smart Learning
-
-Make learning easier, clearer, and more interactive.
-
-- Concept explanations.
-- Topic summaries.
-- Personalized learning assistance.
-- Question answering.
-- Study support.
-
-### 🌍 06 — Everyday Intelligence
-
-Useful AI-powered tools in one place.
-
-- Language translation.
-- Writing assistance.
-- Text summarization.
-- Information organization.
-- Everyday AI utilities.
-
-*These capabilities are part of the product roadmap. Availability depends on implementation and testing.*
-
----
-
-## 🎨 A Different Kind of AI Experience
-
-Most AI products rely heavily on blue, purple, and futuristic gradients.
-
-Daywise takes a different direction.
-
-Our visual identity is inspired by nature, warmth, simplicity, and clarity.
-
-### Forest + Terracotta Design System
-
-| Color | Hex | Purpose |
-|---|---|---|
-| Forest Green | `#2F6B50` | Primary brand |
-| Deep Forest | `#1E4435` | Navigation and emphasis |
-| Terracotta | `#C66B4E` | Highlights and actions |
-| Warm Cream | `#F7F4EC` | Main background |
-| Soft Sage | `#DCE8DC` | Secondary surfaces |
-| Charcoal | `#252A25` | Primary text |
-
-**Experience principles**
-
-- Light-first interface with optional dark mode.
-- Minimal, uncluttered layouts.
-- Elegant typography.
-- Responsive across screen sizes.
-- Accessible colors and readable contrast.
-- Meaningful micro-interactions.
-- Consistent components throughout the platform.
-
----
-
-## 🖥️ Product Preview
-
-<p align="center">
-  <img src="assets/daywise-dashboard.png" alt="Daywise dashboard preview" width="100%" />
-</p>
-
-<p align="center">
-  <em>Product interface preview — replace this image with an actual application screenshot.</em>
-</p>
-
----
-
-## 🏗️ System Architecture
-
-Daywise is being developed with a modular architecture to support independent features, secure data access, and future expansion.
+## Project structure
 
 ```text
-                    DAYWISE PLATFORM
-                           |
-             +-------------+-------------+
-             |                           |
-         FRONTEND                     BACKEND
-             |                           |
-       React + TypeScript             FastAPI
-             |                           |
-       UI Components                 API Routes
-       Pages & Hooks                Business Logic
-       State Management             Validation
-             |                           |
-             +-------------+-------------+
-                           |
-                     SERVICE LAYER
-                           |
-          +----------------+----------------+
-          |                |                |
-       MongoDB          Firebase          Gemini
-       Atlas              Auth              AI
-          |                |                |
-       User Data       Identity         AI Features
-       Tasks           Sessions         Assistant
-       Documents       Access           Summaries
+daywise/
+  src/                         React + TypeScript frontend
+    api/                       Typed API client
+    components/                Shared app shell, theme provider, page motion
+    data/                      Navigation and feature page content
+    hooks/                     Theme and task hooks
+    pages/                     Landing, auth, dashboard, tool, and account pages
+    types/                     Shared TypeScript types
+  backend/
+    app/
+      main.py                  FastAPI app, lifecycle, CORS, error responses
+      config.py                Environment-backed settings
+      database.py              SQLite/MongoDB task persistence
+      routes/                  Health, chat, documents, security, translation, tasks
+      services/                AI adapter, document extraction, safety checks
+      models/                  Request and response schemas
+    tests/                     Backend API tests
+    requirements.txt
+    .env.example
+  vite.config.ts               Vite dev proxy for /api
 ```
 
-### Core Architecture Principles
+## Run locally
 
-- Modular feature development.
-- Separation of frontend and backend.
-- Centralized API communication.
-- Authentication and authorization.
-- Environment-based configuration.
-- Validated backend requests.
-- Secure data handling.
-- Scalable service integrations.
+In the project root, start the backend in one terminal:
 
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technology | Responsibility |
-|---|---|---|
-| Frontend | React | User interface |
-| Language | TypeScript | Type safety |
-| Build Tool | Vite | Development and builds |
-| Styling | CSS | Design system |
-| Backend | Python | Server-side logic |
-| API Framework | FastAPI | REST API |
-| Database | MongoDB Atlas | Persistent storage |
-| Authentication | Firebase Auth | User identity |
-| AI Engine | Gemini API | AI capabilities |
-| Version Control | Git & GitHub | Source management |
-
-*Integrations are being implemented progressively. See the roadmap for current development progress.*
-
----
-
-## 📁 Project Structure
-
-```text
-Daywise/
-│
-├── daywise/
-│   │
-│   ├── src/
-│   │   ├── api/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── data/
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   ├── types/
-│   │   ├── App.tsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.tsx
-│   │
-│   ├── backend/
-│   │   ├── app/
-│   │   ├── data/
-│   │   ├── tests/
-│   │   ├── .env.example
-│   │   └── requirements.txt
-│   │
-│   ├── public/
-│   ├── package.json
-│   ├── package-lock.json
-│   └── vite.config.ts
-│
-├── assets/
-│   ├── daywise-banner.png
-│   └── daywise-dashboard.png
-│
-├── .gitignore
-└── README.md
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-*The structure above is the intended documentation layout. Adjust it to match the actual repository as development progresses.*
+Start the frontend in a second terminal from the project root:
 
----
-
-## ⚡ Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-Install the following:
-
-- Node.js (LTS)
-- Python 3.11+
-- Git
-- Visual Studio Code
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
-
-### 2. Navigate to the frontend project
-
-```bash
-cd YOUR_REPOSITORY/daywise
-```
-
-### 3. Install dependencies
-
-```bash
+```powershell
 npm install
-```
-
-### 4. Start the frontend
-
-```bash
 npm run dev
 ```
 
-Open the local development URL shown in your terminal.
+Vite proxies `/api` requests to `http://127.0.0.1:8000`. The API documentation
+is available at `http://127.0.0.1:8000/docs`.
+For a deployed frontend, set `VITE_API_BASE_URL` to the backend API base URL,
+including the `/api/v1` prefix.
 
-### 5. Configure the backend
+### Backend setup
 
-Open a second terminal:
-
-```bash
-cd backend
-python -m venv .venv
-```
-
-Activate the virtual environment on Windows:
+Use Python 3.11 or newer. From the project root:
 
 ```powershell
-.venv\Scripts\activate
+cd backend
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Install Python dependencies:
+The backend runs without AI credentials. To enable chat, document summaries,
+and translation, set `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL` in the
+untracked `backend/.env` file. `AI_BASE_URL` should be the base URL of a
+trusted OpenAI-compatible chat-completions API. Never commit API keys.
 
-```bash
-pip install -r requirements.txt
+Configure `FRONTEND_ORIGINS` if the frontend is served from a different origin.
+Set `MONGODB_URI` to your MongoDB Atlas connection string and optionally
+`MONGODB_DATABASE` (defaults to `daywise`) to store tasks in Atlas. Keep the
+URI in the untracked `backend/.env` file and URL-encode special characters in
+the database user's password. When `MONGODB_URI` is empty, the backend uses
+SQLite; set `DATABASE_PATH` to select a different local SQLite file. The
+default SQLite database is created under the ignored `backend/data/` directory.
+
+## Features and limitations
+
+- **Chat:** sends the current conversation to the configured AI provider. The
+  frontend surfaces provider and configuration errors instead of fabricating
+  replies. No conversations are persisted by the backend.
+- **Documents:** accepts UTF-8 TXT, Markdown, PDF, and DOCX uploads up to the
+  configured size limit. Text extraction is local; extracted content is sent
+  to the configured AI provider for a summary. Uploaded files are not retained.
+- **Safety checker:** reports a few common warning signs using local rules. It
+  is not a security verdict and cannot prove that a sender or message is safe.
+- **Translation and learning:** require a configured AI provider.
+- **Tasks:** create and update tasks stored in MongoDB Atlas when configured,
+  otherwise in the local SQLite database.
+- **Vision and voice:** their UI routes are present, but image analysis and voice
+  transcription are not implemented.
+- **Authentication and profiles:** the frontend forms are previews only; no
+  identity or account service is configured.
+
+Do not expose the development backend directly to the public internet. Before
+production, add authentication, per-user authorization, rate limiting, durable
+managed storage, upload malware scanning, request logging policy, and a
+provider-specific privacy review.
+
+## Checks
+
+```powershell
+npm run lint
+npm run build
+cd backend
+.\.venv\Scripts\python.exe -m pytest
 ```
-
-Start the backend after configuring the application entry point:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-API documentation, when the FastAPI application is running:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## 🔐 Security & Privacy
-
-Security is a fundamental part of Daywise's development.
-
-Our security priorities include:
-
-- Secure authentication and session handling.
-- Backend-side authorization checks.
-- Protected API endpoints.
-- Environment variables for sensitive configuration.
-- Input validation and error handling.
-- Restricted database permissions.
-- Secure file upload and processing.
-- Protection of personal user information.
-- Rate limiting for sensitive endpoints.
-
-**Important:** Never commit `.env` files, API keys, database passwords, service account credentials, or other secrets to GitHub.
-
----
-
-## 🗺️ Development Roadmap
-
-Daywise is being developed in progressive stages.
-
-| Phase | Milestone | Status |
-|---|---|---|
-| 01 | Product concept and visual identity | Completed |
-| 02 | Initial frontend structure | In progress |
-| 03 | MongoDB Atlas configuration | Completed |
-| 04 | Backend database integration | In progress |
-| 05 | Authentication system | Planned |
-| 06 | AI assistant integration | Planned |
-| 07 | Smart productivity tools | Planned |
-| 08 | Document intelligence | Planned |
-| 09 | Digital safety assistance | Planned |
-| 10 | Learning companion | Planned |
-| 11 | Testing and optimization | Planned |
-| 12 | Production deployment | Planned |
-
----
-
-## 🧪 Quality & Reliability
-
-Daywise aims to follow production-oriented engineering practices.
-
-- Unit and integration testing.
-- API validation and error handling.
-- Responsive interface testing.
-- Authentication and permission testing.
-- Secure configuration management.
-- Performance optimization.
-- Deployment verification.
-- Continuous improvements.
-
----
-
-## 🤝 Contributing
-
-Daywise is currently under active development.
-
-Ideas, suggestions, bug reports, and constructive feedback are welcome.
-
-If you would like to contribute:
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test your implementation.
-5. Submit a pull request.
-
-Please describe your changes clearly and include screenshots when they affect the user interface.
-
----
-
-## 👩‍💻 Founder & Developer
-
-**Ashwini Gadad**
-
-Computer Science Engineering Student | Aspiring Software Developer
-
-Interested in Artificial Intelligence, software engineering, and building meaningful digital experiences.
-
----
-
-## 🌿 The Philosophy Behind Daywise
-
-We don't believe productivity is about doing everything.
-
-It's about understanding what matters, making better decisions, and taking meaningful steps every day.
-
-Daywise is being built with one simple belief:
-
-# Make Every Day Meaningful.
-
-<p align="center">
-  <strong>DAYWISE</strong>
-  <br />
-  <em>One Day. One Step. A Better You.</em>
-</p>
-
-<p align="center">
-  Built with curiosity, creativity, and a vision for a smarter everyday life.
-</p>vvvvvvv 
- 
- 
